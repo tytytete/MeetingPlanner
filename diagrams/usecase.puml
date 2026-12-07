@@ -1,0 +1,45 @@
+@startuml usecase_meeting_planner
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam shadowing false
+skinparam DefaultFontName "DejaVu Sans"
+
+actor "Пользователь" as User
+actor "Администратор" as Admin
+
+rectangle "Планировщик встреч" {
+  usecase "Регистрация и вход" as UC1
+  usecase "Просмотр календаря" as UC2
+  usecase "Создать встречу" as UC3
+  usecase "Назначить участников" as UC4
+  usecase "Выбрать дату и время" as UC5
+  usecase "Установить напоминание" as UC6
+  usecase "Редактировать встречу" as UC7
+  usecase "Отменить встречу" as UC8
+  usecase "Получать уведомления" as UC9
+  usecase "Синхронизировать с внешним календарем" as UC10
+  usecase "Управление пользователями" as UC11
+  usecase "Просмотр статистики" as UC12
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+UC3 ..> UC4 : <<include>>
+UC3 ..> UC5 : <<include>>
+UC3 ..> UC6 : <<extend>>
+User --> UC7
+User --> UC8
+User --> UC9
+User --> UC10
+UC2 ..> UC1 : <<include>>
+UC7 ..> UC1 : <<include>>
+
+Admin --> UC1
+Admin --> UC11
+Admin --> UC12
+Admin --> UC2
+
+User <|-- Admin
+@enduml
